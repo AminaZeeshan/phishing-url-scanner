@@ -10,7 +10,7 @@ class LogisticRegression:
         self.learning_rate = float(learning_rate)
         self.epochs = int(epochs)
         self.l2 = float(l2)
-        self.class_weight = class_weight
+        self.class_weight = ({int(k): float(v) for k, v in class_weight.items()} if class_weight is not None else None)
         self.random_state = int(random_state)
         self.weights = None
         self.bias = 0.0
