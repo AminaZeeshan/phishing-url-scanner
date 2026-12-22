@@ -1,13 +1,38 @@
 """Summarize false positives and false negatives for offline review."""
 import numpy as np
+from member_b_models.evaluation.feature_attribution import top_features
 
 
-def error_summary(y_true, probabilities, threshold=0.5, limit=20):
+def error_summary(y_true, probabilities, threshold=0.5, limit=20,
+                  X=None, feature_names=None, model=None):
     y = np.asarray(y_true, dtype=int).ravel()
     p = np.asarray(probabilities, dtype=float).ravel()
+    if len(y) != len(p):
+        raise ValueError("y_true and probabilities must have equal lengths.")
     pred = (p >= threshold).astype(int)
     fp = np.flatnonzero((y == 0) & (pred == 1))
     fn = np.flatnonzero((y == 1) & (pred == 0))
-    return {"false_positives": [{"index": int(i), "score": float(p[i])} for i in fp[:limit]],
-            "false_negatives": [{"index": int(i), "score": float(p[i])} for i in fn[:limit]],
-            "false_positive_count": int(len(fp)), "false_negative_count": int(len(fn))}
+
+    def records(indices):
+        result = []
+        for i in indices[:limit]:
+            item = {"index": int(i), "score": float(p[i])}
+            if X is not None:
+                row = np.asarray(X)[i]
+                if feature_names is not None:
+                    item["feature_values"] = {
+                        name: float(row[j]) for j, name in enumerate(feature_names)
+                    }
+                if model is not None and feature_names is not None:
+                    item["top_features"] = top_features(
+                        model, np.asarray(X)[i:i + 1], feature_names, top_k=5
+                    )
+            result.append(item)
+        return result
+
+    return {
+        "false_positives": records(fp),
+        "false_negatives": records(fn),
+        "false_positive_count": int(len(fp)),
+        "false_negative_count": int(len(fn)),
+    }
