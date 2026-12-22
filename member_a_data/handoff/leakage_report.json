@@ -1,0 +1,55 @@
+{
+  "seed": 42,
+  "split_ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "grouped_split": {
+    "unique_domains_per_split": {
+      "train": 103006,
+      "val": 33925,
+      "test": 33925
+    },
+    "domain_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "canonical_url_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "val_rows_sharing_train_domain": 0,
+    "val_pct_sharing_train_domain": 0.0,
+    "test_rows_sharing_train_domain": 0,
+    "test_pct_sharing_train_domain": 0.0,
+    "zero_domain_leakage": true,
+    "zero_url_leakage": true
+  },
+  "random_split_comparison": {
+    "unique_domains_per_split": {
+      "train": 121038,
+      "val": 27252,
+      "test": 27382
+    },
+    "domain_overlap": {
+      "train_val": 2337,
+      "train_test": 2327,
+      "val_test": 1202
+    },
+    "canonical_url_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "val_rows_sharing_train_domain": 10196,
+    "val_pct_sharing_train_domain": 28.96,
+    "test_rows_sharing_train_domain": 10069,
+    "test_pct_sharing_train_domain": 28.6,
+    "zero_domain_leakage": false,
+    "zero_url_leakage": true
+  },
+  "note": "Random row splitting lets the same eTLD+1 domain appear in Train and Test, which inflates accuracy via domain memorization. Grouped splitting prevents this."
+}
