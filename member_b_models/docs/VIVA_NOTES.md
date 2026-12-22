@@ -23,9 +23,11 @@ Architecture: **28 → 64 → 32 → 1**.
 - Adam keeps moving averages of gradients and squared gradients to adapt update sizes.
 
 ## Validation, test and threshold choice
-Training data updates parameters. Validation data is used for early stopping and selecting a decision threshold. Test data is held out until final evaluation. Never tune the threshold on the test set.
+Training data updates parameters. Validation data is used for early stopping and selecting decision thresholds. Test data is held out until final evaluation. Never tune thresholds on the test set.
 
-A threshold of 0.5 is not automatically optimal. This project selects the threshold with the highest validation recall while keeping false-positive rate at or below 5%. The selected threshold is then frozen and evaluated once on test data.
+A threshold of 0.5 is not automatically optimal. The classifier selects the threshold with the highest validation recall while keeping false-positive rate at or below 5%. The selected threshold is frozen and evaluated on test data.
+
+For risk tiers, the low-to-medium boundary is selected at a validation FPR cap of 5%, and the medium-to-high boundary at a validation FPR cap of 1%. These are operating-policy bands, not calibrated probability labels.
 
 ## Metrics
 - Accuracy: fraction of all predictions correct; can hide poor minority-class detection.
@@ -37,8 +39,12 @@ A threshold of 0.5 is not automatically optimal. This project selects the thresh
 - Brier score: mean squared error between predicted probability and true 0/1 label.
 - Confusion matrix: TN, FP, FN, TP.
 
-## Attribution and limitations
-The logistic model's signed feature contribution proxy is x_i*w_i. The MLP report uses first-layer average weights as a lightweight input-sensitivity proxy; it is **not SHAP** and should not be presented as a causal explanation. These are offline URL-string features. The scanner does not visit URLs or fetch live DNS, page scripts, redirects, WHOIS or remote reputation data. RAG explanations are a separate read-only sidecar and cannot change the model's verdict.
+## Feature attribution and limitations
+For Logistic Regression, the signed contribution to the logit is x_i*w_i. For the MLP, input gradients are propagated backward through the ReLU layers; multiplying each input feature by its local logit gradient gives a first-order contribution relative to the zero baseline (the mean in standardized feature space). Global importance is the mean absolute contribution over the evaluated rows. These explanations are local approximations, **not causal explanations and not SHAP values**.
+
+Error analysis records false-positive and false-negative test indices, model scores, feature values and top contributing features. The handoff arrays do not include raw URL strings, so these rows cannot be mapped to original URLs from Member B's files alone.
+
+The classifier uses offline URL-string features only. It does not visit URLs or fetch live DNS, page scripts, redirects, WHOIS or remote reputation data. RAG explanations are a separate read-only sidecar and cannot change the model's score or verdict.
 
 ## Test expectations
 Gradient checks compare analytical gradients with finite differences. The target relative error is below 1e-6. Tiny-batch tests check whether models can overfit a simple separable dataset. Save/load tests check prediction parity. Fixed random seeds support reproducibility.
