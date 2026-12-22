@@ -13,7 +13,8 @@ class MLP:
             raise ValueError("Expected architecture (input_features, 64, 32, 1).")
         self.learning_rate, self.epochs = float(learning_rate), int(epochs)
         self.batch_size, self.l2 = int(batch_size), float(l2)
-        self.class_weight, self.patience = class_weight, int(patience)
+        self.class_weight = ({int(k): float(v) for k, v in class_weight.items()} if class_weight is not None else None)
+        self.patience = int(patience)
         self.random_state = int(random_state)
         self.beta1, self.beta2, self.epsilon = float(beta1), float(beta2), float(epsilon)
         self.parameters, self.history = {}, []
