@@ -22,9 +22,23 @@ def select_threshold_at_max_fpr(y_true, probabilities, max_fpr=0.05):
     return {"threshold": threshold, "recall": recall, "fpr": fpr, "max_fpr": float(max_fpr)}
 
 
-def risk_tier_thresholds(validation_probabilities):
-    p = np.asarray(validation_probabilities, dtype=float).ravel()
-    if p.size == 0:
-        raise ValueError("Validation probabilities cannot be empty.")
-    low, high = np.quantile(p, [0.50, 0.90])
-    return {"low_to_medium": float(low), "medium_to_high": float(high)}
+def risk_tier_thresholds(y_true, validation_probabilities):
+    """Return validation-derived boundaries for low/medium/high risk.
+
+    Low-to-medium is the max-recall operating threshold at <=5% FPR.
+    Medium-to-high is the max-recall operating threshold at <=1% FPR.
+    These are policy tiers, not calibrated probabilities.
+    """
+    at_five = select_threshold_at_max_fpr(y_true, validation_probabilities, 0.05)
+    at_one = select_threshold_at_max_fpr(y_true, validation_probabilities, 0.01)
+    low_to_medium = min(at_five["threshold"], at_one["threshold"])
+    medium_to_high = max(at_five["threshold"], at_one["threshold"])
+    return {
+        "low_to_medium": float(low_to_medium),
+        "medium_to_high": float(medium_to_high),
+        "validation_fpr_at_low_to_medium": float(at_five["fpr"]),
+        "validation_recall_at_low_to_medium": float(at_five["recall"]),
+        "validation_fpr_at_medium_to_high": float(at_one["fpr"]),
+        "validation_recall_at_medium_to_high": float(at_one["recall"]),
+        "note": "Boundaries are selected on validation data; tiers are not calibrated probabilities."
+    }
