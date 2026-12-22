@@ -1,0 +1,2940 @@
+{
+  "model": "logistic_regression",
+  "threshold_used_for_test_errors": 0.4960468485054863,
+  "risk_tiers": {
+    "low_to_medium": 0.4960468485054863,
+    "medium_to_high": 0.8665420242028841,
+    "validation_fpr_at_low_to_medium": 0.049822540681711644,
+    "validation_recall_at_low_to_medium": 0.9970399605328071,
+    "validation_fpr_at_medium_to_high": 0.009977901292439563,
+    "validation_recall_at_medium_to_high": 0.8102614701529354,
+    "note": "Boundaries are selected on validation data; tiers are not calibrated probabilities."
+  },
+  "global_feature_importance": [
+    {
+      "feature": "is_https",
+      "mean_absolute_contribution": 1.8360136233443352
+    },
+    {
+      "feature": "slash_count",
+      "mean_absolute_contribution": 1.1040599813347685
+    },
+    {
+      "feature": "digit_ratio",
+      "mean_absolute_contribution": 0.48863584092212614
+    },
+    {
+      "feature": "path_entropy",
+      "mean_absolute_contribution": 0.3022130247752152
+    },
+    {
+      "feature": "host_entropy",
+      "mean_absolute_contribution": 0.29458143933125464
+    },
+    {
+      "feature": "host_length",
+      "mean_absolute_contribution": 0.2847287269059626
+    },
+    {
+      "feature": "hyphen_count",
+      "mean_absolute_contribution": 0.17883678356659719
+    },
+    {
+      "feature": "path_depth",
+      "mean_absolute_contribution": 0.13574398128586243
+    },
+    {
+      "feature": "special_char_ratio",
+      "mean_absolute_contribution": 0.12263070585694838
+    },
+    {
+      "feature": "path_length",
+      "mean_absolute_contribution": 0.11448553403979368
+    },
+    {
+      "feature": "dot_count",
+      "mean_absolute_contribution": 0.09683431829561082
+    },
+    {
+      "feature": "digit_count",
+      "mean_absolute_contribution": 0.07940736982565788
+    },
+    {
+      "feature": "raw_length",
+      "mean_absolute_contribution": 0.07107404726969321
+    },
+    {
+      "feature": "suspicious_keyword_count",
+      "mean_absolute_contribution": 0.06854226019577736
+    },
+    {
+      "feature": "subdomain_count",
+      "mean_absolute_contribution": 0.023301154326597733
+    },
+    {
+      "feature": "is_shortener",
+      "mean_absolute_contribution": 0.010391333882911191
+    },
+    {
+      "feature": "has_at_symbol",
+      "mean_absolute_contribution": 0.007654504005929224
+    },
+    {
+      "feature": "underscore_count",
+      "mean_absolute_contribution": 0.005370672827899501
+    },
+    {
+      "feature": "query_param_count",
+      "mean_absolute_contribution": 0.003948136015037181
+    },
+    {
+      "feature": "is_ip_literal",
+      "mean_absolute_contribution": 0.0015732013132200868
+    },
+    {
+      "feature": "percent_encoded_count",
+      "mean_absolute_contribution": 0.0010687287914868057
+    },
+    {
+      "feature": "has_double_slash_redirect",
+      "mean_absolute_contribution": 0.0010483221142720967
+    },
+    {
+      "feature": "has_embedded_http",
+      "mean_absolute_contribution": 0.0006577839844035503
+    },
+    {
+      "feature": "has_punycode_or_non_ascii",
+      "mean_absolute_contribution": 0.00047868160152345226
+    },
+    {
+      "feature": "query_length",
+      "mean_absolute_contribution": 0.0003868125935300023
+    },
+    {
+      "feature": "has_non_standard_port",
+      "mean_absolute_contribution": 5.2438971386223725e-05
+    },
+    {
+      "feature": "upper_ratio",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "had_scheme",
+      "mean_absolute_contribution": 0.0
+    }
+  ],
+  "test_error_analysis": {
+    "false_positives": [
+      {
+        "index": 45,
+        "score": 0.938767116204286,
+        "feature_values": {
+          "raw_length": -0.37051083720363304,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.8316603871598983,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 0.1275369644742475,
+          "host_entropy": -0.4263851348785389,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.4464776300686628
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          }
+        ]
+      },
+      {
+        "index": 71,
+        "score": 0.7892108885218809,
+        "feature_values": {
+          "raw_length": -0.3221146835497439,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.731918891816403,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.08056222905677321,
+          "host_entropy": -1.1839773670533889,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": 0.5441164078023506
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.3929313181990482
+          }
+        ]
+      },
+      {
+        "index": 171,
+        "score": 0.7436900267275863,
+        "feature_values": {
+          "raw_length": -0.2979166067227993,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.6321773964729076,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.17212587421042205,
+          "host_entropy": -0.7165677435380018,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.3393850063294335
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": 0.32931057418038634
+          }
+        ]
+      },
+      {
+        "index": 402,
+        "score": 0.5145034198294214,
+        "feature_values": {
+          "raw_length": -0.05593583845335355,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.36523755696204574,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": 1.4311985572044306,
+          "dot_count": 0.7561709784746795,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.7999908695497298,
+          "host_entropy": 0.7391856934082744,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.33970502763678545
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          }
+        ]
+      },
+      {
+        "index": 458,
+        "score": 0.7796776470159184,
+        "feature_values": {
+          "raw_length": -0.34631276037668846,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.8316603871598983,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 0.018963472197193194,
+          "host_entropy": -0.977521045502106,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": 0.4492359859492312
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.4464776300686628
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          }
+        ]
+      },
+      {
+        "index": 477,
+        "score": 0.9564733106494252,
+        "feature_values": {
+          "raw_length": -0.3947089140305776,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.9314018825033936,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 0.24645078934911618,
+          "host_entropy": -1.134645081945445,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": 0.5214449391505301
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.5000239419382775
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          }
+        ]
+      },
+      {
+        "index": 478,
+        "score": 0.6698676809605856,
+        "feature_values": {
+          "raw_length": -0.22532237624196558,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.3329529104424216,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -1.953484921300742,
+          "dot_count": -1.4774804557570713,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.4075752474626626,
+          "host_entropy": -0.4841724259601866,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "dot_count",
+            "contribution": -0.2693447194308765
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": 0.2225094571073222
+          }
+        ]
+      },
+      {
+        "index": 555,
+        "score": 0.6771061303288928,
+        "feature_values": {
+          "raw_length": -0.2979166067227993,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.6321773964729076,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.17212587421042205,
+          "host_entropy": -0.009961855985872257,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.3393850063294335
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          }
+        ]
+      },
+      {
+        "index": 560,
+        "score": 0.8990057022311928,
+        "feature_values": {
+          "raw_length": -0.17692622258807641,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.0337284244119356,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.5383804548250183,
+          "host_entropy": 0.028147060541431356,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          },
+          {
+            "feature": "hyphen_count",
+            "contribution": 0.13886834704834697
+          }
+        ]
+      },
+      {
+        "index": 568,
+        "score": 0.691315147871079,
+        "feature_values": {
+          "raw_length": -0.2979166067227993,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.6321773964729076,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -1.953484921300742,
+          "dot_count": -1.4774804557570713,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.17212587421042205,
+          "host_entropy": -0.4193552912010646,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.3393850063294335
+          },
+          {
+            "feature": "dot_count",
+            "contribution": -0.2693447194308765
+          }
+        ]
+      },
+      {
+        "index": 587,
+        "score": 0.8116602177709069,
+        "feature_values": {
+          "raw_length": -0.4431050676844667,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -1.2306263685338796,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -1.953484921300742,
+          "dot_count": -1.4774804557570713,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 0.5218301732698651,
+          "host_entropy": -1.3844432043507713,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.6606628775471214
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": 0.6362438034035062
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          }
+        ]
+      },
+      {
+        "index": 592,
+        "score": 0.5238733208602535,
+        "feature_values": {
+          "raw_length": -0.2979166067227993,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.6321773964729076,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -1.953484921300742,
+          "dot_count": -1.4774804557570713,
+          "hyphen_count": 0.5559228303284213,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 2.0254016094771545,
+          "host_entropy": -0.6043867606597468,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "special_char_ratio",
+            "contribution": -0.41691737091084285
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.3393850063294335
+          }
+        ]
+      },
+      {
+        "index": 624,
+        "score": 0.8317158386502569,
+        "feature_values": {
+          "raw_length": -0.08013391528029812,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.36523755696204574,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -1.953484921300742,
+          "dot_count": -1.4774804557570713,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.7538243257747806,
+          "host_entropy": 0.6253201737413941,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.28737624225815667
+          },
+          {
+            "feature": "dot_count",
+            "contribution": -0.2693447194308765
+          }
+        ]
+      },
+      {
+        "index": 644,
+        "score": 0.7061396669446789,
+        "feature_values": {
+          "raw_length": -0.34631276037668846,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.8316603871598983,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -1.953484921300742,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 0.018963472197193194,
+          "host_entropy": 0.041493076795965346,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.4464776300686628
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          }
+        ]
+      },
+      {
+        "index": 648,
+        "score": 0.6652422158213138,
+        "feature_values": {
+          "raw_length": -0.22532237624196558,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.3329529104424216,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.4075752474626626,
+          "host_entropy": -0.172540477398195,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.17874607072058962
+          }
+        ]
+      },
+      {
+        "index": 650,
+        "score": 0.518004121443528,
+        "feature_values": {
+          "raw_length": -0.1043319921072427,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.16575456627505508,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -1.953484921300742,
+          "dot_count": -1.4774804557570713,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.7048598096498346,
+          "host_entropy": 0.3901950844735284,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "dot_count",
+            "contribution": -0.2693447194308765
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          }
+        ]
+      },
+      {
+        "index": 701,
+        "score": 0.5182021829782593,
+        "feature_values": {
+          "raw_length": -0.007539684799464398,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.5647205476490365,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.8848374905415279,
+          "host_entropy": 0.2220026836428056,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.3031707361059421
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          }
+        ]
+      },
+      {
+        "index": 711,
+        "score": 0.7655530209189276,
+        "feature_values": {
+          "raw_length": -0.37051083720363304,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.8316603871598983,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": 0.08184693752651795,
+          "digit_ratio": 1.3637754094269765,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 0.1275369644742475,
+          "host_entropy": -0.7660565089778968,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "digit_ratio",
+            "contribution": -1.215768948757563
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.4464776300686628
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": 0.35205395596034783
+          }
+        ]
+      },
+      {
+        "index": 727,
+        "score": 0.6928317338691705,
+        "feature_values": {
+          "raw_length": -0.22532237624196558,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.2332114150989263,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -1.953484921300742,
+          "dot_count": -1.4774804557570713,
+          "hyphen_count": 0.5559228303284213,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.14404719992948883,
+          "digit_ratio": 0.021253237836595936,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 1.5545028629726736,
+          "host_entropy": 0.33822691800041943,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "special_char_ratio",
+            "contribution": -0.3199855493702547
+          },
+          {
+            "feature": "dot_count",
+            "contribution": -0.2693447194308765
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          }
+        ]
+      },
+      {
+        "index": 762,
+        "score": 0.5573978192125123,
+        "feature_values": {
+          "raw_length": -0.17692622258807641,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.13346991975543093,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -1.953484921300742,
+          "dot_count": -1.4774804557570713,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.5383804548250183,
+          "host_entropy": 0.3556254106800041,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "dot_count",
+            "contribution": -0.2693447194308765
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          }
+        ]
+      },
+      {
+        "index": 770,
+        "score": 0.6390426755074025,
+        "feature_values": {
+          "raw_length": -0.2737185298958547,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.5324359011294123,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.25664616204455953,
+          "host_entropy": 0.267930850031425,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.2858386944598189
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          }
+        ]
+      },
+      {
+        "index": 778,
+        "score": 0.6132342142817113,
+        "feature_values": {
+          "raw_length": -0.12853006893418728,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.06601307093155974,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.6528350112670795,
+          "host_entropy": -0.08467719159516293,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          },
+          {
+            "feature": "hyphen_count",
+            "contribution": 0.13886834704834697
+          }
+        ]
+      },
+      {
+        "index": 837,
+        "score": 0.7224955497523813,
+        "feature_values": {
+          "raw_length": -0.2737185298958547,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.5324359011294123,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.25664616204455953,
+          "host_entropy": -0.5712572506846334,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.2858386944598189
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": 0.2625307305891713
+          }
+        ]
+      },
+      {
+        "index": 857,
+        "score": 0.7538939139394213,
+        "feature_values": {
+          "raw_length": -0.3221146835497439,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.731918891816403,
+          "path_length": -0.2166053580224187,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": 0.46160590939065216,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.08056222905677321,
+          "host_entropy": -0.7472910361571858,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": -0.8606790991870326
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.3929313181990482
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": 0.3434299721359531
+          }
+        ]
+      },
+      {
+        "index": 947,
+        "score": 0.9401905665662984,
+        "feature_values": {
+          "raw_length": -0.4431050676844667,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -1.1308848731903842,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -1.953484921300742,
+          "dot_count": -1.4774804557570713,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 0.5218301732698651,
+          "host_entropy": -0.5387303024640623,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.6071165656775067
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          },
+          {
+            "feature": "dot_count",
+            "contribution": -0.2693447194308765
+          }
+        ]
+      }
+    ],
+    "false_negatives": [
+      {
+        "index": 563,
+        "score": 0.48608999188125185,
+        "feature_values": {
+          "raw_length": 0.04085646885442475,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.8639450336795225,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 1.4893034334106463,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 1.8563610338088796,
+          "host_entropy": 1.184280776872042,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.5479211741814111
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.5442558448095194
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.463809671714786
+          }
+        ]
+      },
+      {
+        "index": 1627,
+        "score": 0.32455761295791585,
+        "feature_values": {
+          "raw_length": 0.04085646885442475,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.8639450336795225,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 2.4226840364928712,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 3.265032497711172,
+          "host_entropy": 1.2797808901410401,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.89131593479629
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "special_char_ratio",
+            "contribution": -0.6720883199236732
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.5881445035141766
+          }
+        ]
+      },
+      {
+        "index": 2105,
+        "score": 0.3055983336868039,
+        "feature_values": {
+          "raw_length": 0.08925262250831391,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 1.063428024366513,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 2.4226840364928712,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 2.9901697730473105,
+          "host_entropy": 1.3374260060912873,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.89131593479629
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "special_char_ratio",
+            "contribution": -0.6155093955305845
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.6146362712548551
+          }
+        ]
+      },
+      {
+        "index": 2557,
+        "score": 0.43651730162058017,
+        "feature_values": {
+          "raw_length": 0.016658392027480175,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.7642035383360272,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 2.4226840364928712,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 3.413313704437729,
+          "host_entropy": 0.3024722616989803,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.89131593479629
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "special_char_ratio",
+            "contribution": -0.7026111607146817
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.41026335984517137
+          }
+        ]
+      },
+      {
+        "index": 2769,
+        "score": 0.39774322525687456,
+        "feature_values": {
+          "raw_length": -0.03173776162640897,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.5647205476490365,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 2.4226840364928712,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 3.73458965234527,
+          "host_entropy": 0.7624646744692071,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.89131593479629
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "special_char_ratio",
+            "contribution": -0.7687439824285333
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": 0.40573217927893407
+          }
+        ]
+      },
+      {
+        "index": 6199,
+        "score": 0.4173064759733609,
+        "feature_values": {
+          "raw_length": -0.2979166067227993,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.5324359011294123,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 0.5559228303284213,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": 0.19479400625452137,
+          "digit_ratio": 1.6790515839165887,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 2.0254016094771545,
+          "host_entropy": -0.11738061840640251,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "digit_ratio",
+            "contribution": -1.4968291442838892
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "special_char_ratio",
+            "contribution": -0.41691737091084285
+          },
+          {
+            "feature": "host_length",
+            "contribution": 0.2858386944598189
+          }
+        ]
+      },
+      {
+        "index": 7870,
+        "score": 0.4538610855165879,
+        "feature_values": {
+          "raw_length": 0.13764877616220306,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 1.262911015053504,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 1.4893034334106463,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 1.4632434159756815,
+          "host_entropy": 1.1286331039059325,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.6779949191932446
+          },
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.5479211741814111
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.518682035073413
+          }
+        ]
+      },
+      {
+        "index": 7992,
+        "score": 0.309370461914472,
+        "feature_values": {
+          "raw_length": 0.2586391602969259,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 1.7616184917709805,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": 0.7561709784746795,
+          "hyphen_count": 2.4226840364928712,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 2.2085288997844525,
+          "host_entropy": 1.1936257269209845,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "host_length",
+            "contribution": -0.9457264785413177
+          },
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.89131593479629
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.54855047137352
+          }
+        ]
+      },
+      {
+        "index": 10660,
+        "score": 0.3694454126848909,
+        "feature_values": {
+          "raw_length": 0.11345069933525848,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 1.1631695197100085,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 2.4226840364928712,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 2.862554936596231,
+          "host_entropy": 0.6435241365149945,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.89131593479629
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.62444860732363
+          },
+          {
+            "feature": "special_char_ratio",
+            "contribution": -0.5892406092052218
+          }
+        ]
+      },
+      {
+        "index": 11949,
+        "score": 0.39472652153693116,
+        "feature_values": {
+          "raw_length": -0.17692622258807641,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.0337284244119356,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": 0.30774107498252473,
+          "digit_ratio": 1.7679756331316074,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.5383804548250183,
+          "host_entropy": 1.1089196144939275,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "digit_ratio",
+            "contribution": -1.5761025327656735
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.5096223745236467
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          }
+        ]
+      },
+      {
+        "index": 12105,
+        "score": 0.4764902789041438,
+        "feature_values": {
+          "raw_length": 0.08925262250831391,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 1.063428024366513,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 1.4893034334106463,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 1.6502139903109827,
+          "host_entropy": 1.1036107712812897,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.5709022954540153
+          },
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.5479211741814111
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.5071826077013843
+          }
+        ]
+      },
+      {
+        "index": 12415,
+        "score": 0.4766638288458858,
+        "feature_values": {
+          "raw_length": -0.1043319921072427,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.26549606161855044,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": 0.19479400625452137,
+          "digit_ratio": 1.1616752975746614,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.7048598096498346,
+          "host_entropy": 1.3064769547724109,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "digit_ratio",
+            "contribution": -1.0356021567535079
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.6004131221498787
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          }
+        ]
+      },
+      {
+        "index": 13347,
+        "score": 0.4497794265052571,
+        "feature_values": {
+          "raw_length": 0.08925262250831391,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 1.063428024366513,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 1.4893034334106463,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 1.6502139903109827,
+          "host_entropy": 1.3374260060912873,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.6146362712548551
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.5709022954540153
+          },
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.5479211741814111
+          }
+        ]
+      },
+      {
+        "index": 14563,
+        "score": 0.4462850483507471,
+        "feature_values": {
+          "raw_length": 0.13764877616220306,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 1.262911015053504,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 1.4893034334106463,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 1.4632434159756815,
+          "host_entropy": 1.1952392630651831,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.6779949191932446
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.5492919986316175
+          },
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.5479211741814111
+          }
+        ]
+      },
+      {
+        "index": 15557,
+        "score": 0.4724427451501732,
+        "feature_values": {
+          "raw_length": 0.08925262250831391,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 1.063428024366513,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 1.4893034334106463,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 1.6502139903109827,
+          "host_entropy": 1.1389322193202853,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.5709022954540153
+          },
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.5479211741814111
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.5234151641337651
+          }
+        ]
+      },
+      {
+        "index": 16331,
+        "score": 0.39856222799488583,
+        "feature_values": {
+          "raw_length": 0.06505454568136933,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.9636865290230178,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 0.5559228303284213,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": 0.08184693752651795,
+          "digit_ratio": 0.5452699564250995,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 0.37725599671147225,
+          "host_entropy": 1.1227974619227494,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.5173559835844006
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.5160001691514212
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": -0.4860934411411394
+          }
+        ]
+      },
+      {
+        "index": 16836,
+        "score": 0.31084059088706395,
+        "feature_values": {
+          "raw_length": 0.2828372371238705,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 1.861359987114476,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 2.4226840364928712,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 2.115096608811341,
+          "host_entropy": 0.6491622659111751,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "host_length",
+            "contribution": -0.9992727904109324
+          },
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.89131593479629
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "special_char_ratio",
+            "contribution": -0.435380575013812
+          }
+        ]
+      },
+      {
+        "index": 17974,
+        "score": 0.3577413431286193,
+        "feature_values": {
+          "raw_length": -0.08013391528029812,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.36523755696204574,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 1.4893034334106463,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.031100131201485446,
+          "digit_ratio": 0.32949836641806857,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 2.477833738471656,
+          "host_entropy": 1.0601545660811653,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.5479211741814111
+          },
+          {
+            "feature": "special_char_ratio",
+            "contribution": -0.5100479445478787
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.48721158888954647
+          }
+        ]
+      },
+      {
+        "index": 19550,
+        "score": 0.3493030381979183,
+        "feature_values": {
+          "raw_length": 0.08925262250831391,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 1.063428024366513,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 2.4226840364928712,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 2.9901697730473105,
+          "host_entropy": 0.9051169845102879,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.89131593479629
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "special_char_ratio",
+            "contribution": -0.6155093955305845
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.5709022954540153
+          }
+        ]
+      },
+      {
+        "index": 19592,
+        "score": 0.4541174814146031,
+        "feature_values": {
+          "raw_length": 0.16184685298914764,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 1.362652510396999,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 1.4893034334106463,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.25699426865749225,
+          "digit_ratio": -0.45512559724386176,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 1.3761321256603702,
+          "host_entropy": 1.037060650877837,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.7315412310628592
+          },
+          {
+            "feature": "hyphen_count",
+            "contribution": -0.5479211741814111
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.4765983976815084
+          }
+        ]
+      },
+      {
+        "index": 19844,
+        "score": 0.11032300819698257,
+        "feature_values": {
+          "raw_length": -0.2979166067227993,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": -0.5324359011294123,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 0.5559228303284213,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": 0.646582281166535,
+          "digit_ratio": 3.8132287650770396,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 2.0254016094771545,
+          "host_entropy": -0.6768393522171081,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "digit_ratio",
+            "contribution": -3.399390467846713
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "special_char_ratio",
+            "contribution": -0.41691737091084285
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": 0.3110527339759832
+          }
+        ]
+      },
+      {
+        "index": 19873,
+        "score": 0.4079993816810653,
+        "feature_values": {
+          "raw_length": -0.08013391528029812,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.36523755696204574,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": 1.4311985572044306,
+          "dot_count": 0.7561709784746795,
+          "hyphen_count": 0.5559228303284213,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": 0.19479400625452137,
+          "digit_ratio": 1.114122330079999,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 0.8620047063484375,
+          "host_entropy": 0.6943546247433976,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "digit_ratio",
+            "contribution": -0.9932099703996126
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.319102167549534
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          }
+        ]
+      },
+      {
+        "index": 23094,
+        "score": 0.4859022082289033,
+        "feature_values": {
+          "raw_length": 0.016658392027480175,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.7642035383360272,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": 0.19479400625452137,
+          "digit_ratio": 0.9489383377301187,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.9239115923140668,
+          "host_entropy": 1.0950388012641457,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "digit_ratio",
+            "contribution": -0.8459529020123969
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.5032432169129222
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.41026335984517137
+          }
+        ]
+      },
+      {
+        "index": 23387,
+        "score": 0.48091708843114894,
+        "feature_values": {
+          "raw_length": -0.03173776162640897,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 0.5647205476490365,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": -0.37745777275380366,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": 0.19479400625452137,
+          "digit_ratio": 1.0269418896731177,
+          "upper_ratio": 0.0,
+          "special_char_ratio": -0.8435926053371817,
+          "host_entropy": 1.2078683168306696,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "digit_ratio",
+            "contribution": -0.9154909620841377
+          },
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.55509588944916
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.3031707361059421
+          }
+        ]
+      },
+      {
+        "index": 23502,
+        "score": 0.4865933871013159,
+        "feature_values": {
+          "raw_length": 0.11345069933525848,
+          "had_scheme": 0.0,
+          "is_https": 0.4577559373235122,
+          "host_length": 1.1631695197100085,
+          "path_length": -0.28187940153572877,
+          "query_length": -0.09457884772114504,
+          "path_depth": -0.30305014329418667,
+          "query_param_count": -0.11780060001601585,
+          "subdomain_count": -0.2611431820481556,
+          "dot_count": -0.3606547386411959,
+          "hyphen_count": 0.5559228303284213,
+          "underscore_count": -0.08339743790657046,
+          "slash_count": -0.45948094109648174,
+          "digit_count": -0.14404719992948883,
+          "digit_ratio": -0.1375397071902233,
+          "upper_ratio": 0.0,
+          "special_char_ratio": 0.24645078934911618,
+          "host_entropy": 1.5882943387635255,
+          "path_entropy": -0.37066651039786935,
+          "is_ip_literal": -0.054919144110816324,
+          "has_non_standard_port": -0.0049344825107452295,
+          "has_at_symbol": -0.08534745192119801,
+          "has_double_slash_redirect": -0.07039181280631268,
+          "has_punycode_or_non_ascii": -0.02079358508491745,
+          "percent_encoded_count": -0.04103116918793949,
+          "is_shortener": -0.06049409022308204,
+          "suspicious_keyword_count": -0.18254447649346994,
+          "has_embedded_http": -0.05164466295403024
+        },
+        "top_features": [
+          {
+            "feature": "slash_count",
+            "contribution": 0.8567170272983908
+          },
+          {
+            "feature": "is_https",
+            "contribution": 0.8209253436216106
+          },
+          {
+            "feature": "host_entropy",
+            "contribution": -0.7299269683605778
+          },
+          {
+            "feature": "host_length",
+            "contribution": -0.62444860732363
+          },
+          {
+            "feature": "path_entropy",
+            "contribution": 0.20978911928340402
+          }
+        ]
+      }
+    ],
+    "false_positive_count": 734,
+    "false_negative_count": 32
+  },
+  "limitations": [
+    "Feature contributions are first-order local logit attributions, not causal explanations or SHAP.",
+    "Error records contain feature vectors and row indices; raw URLs are not present in the handoff arrays.",
+    "Risk tiers are operating-policy bands derived from validation FPR constraints, not calibrated probability categories."
+  ]
+}
