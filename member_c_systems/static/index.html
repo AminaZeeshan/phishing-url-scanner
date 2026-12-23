@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishShark: check a link offline</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <svg class="splash-logo" viewBox="-16 -16 272 272" fill="none" stroke-linecap="round"><g class="orbit"><path fill="#8d9bb0" d="M71.9 57.4L67.2 56.7L62.1 56.2L56.8 55.9L51.2 56.0L45.4 56.7L39.4 58.0L33.3 60.0L27.2 63.0L21.2 67.0L15.5 72.2L21.1 71.6L26.5 71.4L31.7 71.2L36.7 71.3L41.5 71.5L46.0 71.9L50.2 72.3L54.0 72.7L57.6 73.2L60.7 73.6L62.4 76.3L64.0 78.9L65.7 81.4L67.4 83.9L69.0 86.3L70.7 88.6L72.3 91.0L74.0 93.3L75.7 95.6L77.5 97.9L77.6 95.0L77.6 91.9L77.5 88.8L77.3 85.6L77.2 82.2L77.1 78.8L77.1 75.4L77.2 72.0L77.5 68.6L77.9 65.3Z"/><path fill="#8d9bb0" d="M93.8 36.4L91.6 35.2L89.3 34.3L87.0 33.5L84.8 33.0L82.5 32.7L80.2 32.7L77.9 32.8L75.6 33.3L73.3 33.9L71.1 34.9L72.6 35.9L73.9 37.0L74.9 38.3L75.8 39.6L76.4 41.0L76.9 42.5L77.2 44.1L77.4 45.7L77.6 47.3L77.6 49.0Z"/><path fill="#a3b0c2" d="M178.2 41.0L177.4 35.1L176.0 29.1L174.0 23.2L171.3 17.2L167.8 11.5L163.5 6.0L158.3 1.0L152.2 -3.4L145.2 -7.1L137.3 -9.9L138.9 -5.9L139.8 -2.0L139.8 1.7L139.3 5.4L138.1 8.9L136.4 12.3L134.4 15.6L131.9 18.8L129.2 22.0L126.2 25.1Z"/><path fill="#e3e9f0" d="M177.3 87.4L178.1 90.7L178.8 93.8L179.5 96.8L180.2 99.7L180.8 102.5L181.5 105.1L182.3 107.7L183.1 110.1L184.1 112.4L185.1 114.7L182.8 114.0L180.6 112.8L178.5 111.1L176.4 109.2L174.3 106.9L172.3 104.4L170.4 101.6L168.5 98.5L166.6 95.2L164.6 91.6Z"/><path fill="#b4c0cf" d="M195.2 122.7L199.5 118.0L203.1 112.0L205.8 104.6L207.1 95.9L206.9 86.3L204.8 75.8L200.5 65.0L194.0 54.3L185.0 44.4L173.8 35.7L161.2 29.3L147.8 25.4L134.0 24.2L120.7 25.3L108.3 28.6L97.2 33.6L87.6 39.9L79.7 47.0L73.4 54.4L68.6 61.7L68.7 62.6L68.9 63.5L69.3 64.3L69.7 65.0L70.2 65.6L70.8 66.1L71.4 66.6L72.1 66.9L72.8 67.2L73.5 67.3L82.1 64.5L90.9 62.8L99.8 62.3L108.4 63.0L116.5 64.6L124.1 66.9L131.1 69.9L137.5 73.2L143.5 76.8L149.2 80.4L151.9 81.9L154.6 83.4L157.3 84.7L159.9 86.0L162.5 87.1L165.1 88.0L167.8 88.9L170.6 89.6L173.3 90.1L176.2 90.5L177.7 93.3L179.1 96.2L180.6 99.0L182.0 101.8L183.3 104.6L184.7 107.4L185.9 110.1L187.2 112.8L188.4 115.4L189.6 117.8L190.2 119.0L190.8 120.0L191.3 120.9L191.9 121.6L192.4 122.2L193.0 122.7L193.5 122.9L194.1 123.0L194.6 123.0L195.2 122.7Z"/><path fill="#fff" d="M72.3 65.9L80.0 61.2L88.8 57.3L98.3 54.7L108.3 53.5L118.3 53.6L128.1 55.2L137.3 57.9L145.8 61.6L153.4 66.1L160.2 70.9L164.0 73.9L168.0 77.4L172.0 81.3L175.8 85.7L179.5 90.5L182.9 95.8L185.9 101.4L188.5 107.4L190.6 113.7L192.1 120.2L191.0 119.0L189.7 117.0L188.4 114.3L186.9 111.3L185.3 107.9L183.5 104.3L181.7 100.7L179.8 97.1L177.9 93.7L176.2 90.5L173.1 90.3L170.1 89.9L167.3 89.2L164.5 88.5L161.9 87.5L159.3 86.4L156.7 85.2L154.2 83.9L151.5 82.4L148.8 80.9L143.2 77.3L137.3 73.8L131.0 70.5L124.1 67.6L116.6 65.2L108.5 63.6L100.0 62.9L91.2 63.4L82.4 65.0L73.9 67.7Z"/><path fill="#8d9bb0" d="M158.8 77.1L154.8 79.0L150.8 80.9L146.8 82.9L143.0 84.9L139.4 86.9L136.0 88.9L132.8 90.9L129.9 92.8L127.2 94.5L124.8 96.1L126.0 92.9L127.4 89.8L128.8 86.8L130.4 83.9L132.0 81.1L133.7 78.5L135.5 76.1L137.4 73.9L139.2 71.9L141.1 70.1Z"/><circle cx="198.0" cy="94.5" r="3.6" fill="#0a1a3a"/><path d="M180.1 172.8A80 80 0 0 1 116.1 199.9" stroke="#ff7466" stroke-width="7"/><path d="M97.2 196.7A80 80 0 0 1 66.7 179.7" stroke="#ffc247" stroke-width="7"/></g><g transform="rotate(-45 120 120)" stroke="#fff" stroke-width="9"><path d="M114 107H99a13 13 0 0 0 0 26h15M126 107h15a13 13 0 0 1 0 26h-15M106 120h28"/></g></svg>
+  <p class="splash-name">Phish<b>Shark</b></p>
+  <p class="splash-line">Offline phishing link scanner</p>
+  <svg class="wave" viewBox="0 0 1200 90" preserveAspectRatio="none"><path fill="#0a1a3a" d="M0 0H1200V40C1100 95 1000 95 900 50S700 5 600 50 400 95 300 50 100 5 0 50Z"/></svg>
+</div>
+
+<div class="hero">
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <header>
+    <img class="mark" src="/static/logo.svg" alt="" width="72" height="72">
+    <p class="brand">PhishShark</p>
+    <div class="settings">
+      <label>Model
+        <select id="model">
+          <option value="mlp_v1">Neural network</option>
+          <option value="logreg_v1">Logistic regression</option>
+        </select>
+      </label>
+      <label class="switch"><input type="checkbox" role="switch" id="explain" checked> Playbook</label>
+      <label class="switch"><input type="checkbox" role="switch" id="motion" checked> Animation</label>
+    </div>
+  </header>
+  <div class="lead">
+    <h1>Check a link without opening it</h1>
+    <p>Everything runs on this computer. The link is read as text and never visited.</p>
+  </div>
+  <div id="lane"></div>
+
+  <div class="tools">
+    <div class="bar">
+      <div class="tabs" role="tablist" aria-label="What to check">
+        <button role="tab" id="tab-one" aria-controls="panel-one" aria-selected="true">One link</button>
+        <button role="tab" id="tab-many" aria-controls="panel-many" aria-selected="false" tabindex="-1">A CSV of links</button>
+      </div>
+    </div>
+
+    <section id="panel-one" role="tabpanel" aria-labelledby="tab-one">
+      <form id="scan-form">
+        <label for="url">Suspicious link</label>
+        <div class="entry">
+          <input id="url" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the full link, including https://">
+          <button type="submit" class="primary">Check link</button>
+        </div>
+        <div class="examples"><span>Try an example</span>
+          <button type="button" data-url="https://www.python.org">Home page</button>
+          <button type="button" data-url="https://paypal.com@evil-site.xyz/login">@ trick</button>
+          <button type="button" data-url="http://192.168.10.5:8080/bank/login">IP address</button>
+          <button type="button" data-url="https://bit.ly/3AbCdEf">Short link</button>
+          <button type="button" data-url="https://github.com/numpy/numpy">Safe link that scores high</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="panel-many" role="tabpanel" aria-labelledby="tab-many" hidden>
+      <form id="batch-form">
+        <label for="file">CSV file, up to 10,000 rows or 10 MB</label>
+        <div class="entry">
+          <input id="file" type="file" accept=".csv,text/csv">
+          <button type="submit" class="primary">Check file</button>
+        </div>
+        <p id="column-pick" hidden><label>Column with the links <select id="column"></select></label></p>
+      </form>
+    </section>
+  </div>
+</div>
+
+<main>
+  <div id="batch-result" hidden></div>
+  <p id="message" role="alert" hidden></p>
+  <div id="result" aria-live="polite" hidden></div>
+  <ol id="intro">
+    <li><h2>Read the text</h2><p>The link is split into 28 clues, such as its length, dots, digits and @ signs.</p></li>
+    <li><h2>Score it</h2><p>Our own NumPy model turns the clues into one risk score.</p></li>
+    <li><h2>Explain it</h2><p>A separate local playbook finds safety notes. It cannot change the score.</p></li>
+  </ol>
+</main>
+
+<footer>
+  <p>Student prototype. It reads only the text of a link, so it can miss hacked real sites and it can flag safe links. It does not replace antivirus or browser protection.</p>
+</footer>
+<script src="/static/scene.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

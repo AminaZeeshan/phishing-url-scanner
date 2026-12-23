@@ -1,0 +1,17 @@
+id,url,note
+1,https://www.python.org,normal home page
+2,https://www.wikipedia.org,normal home page
+3,http://192.168.10.5:8080/bank/login,IP address and port
+4,https://paypal.com@evil-site.xyz/login,@ trick
+5,http://xn--pple-43d.com/signin,punycode
+6,https://bit.ly/3AbCdEf,shortener
+7,http://paypal.com.secure-account.verify-user.xyz/,brand used as subdomain
+8,http://paypal.com.secure-account.verify-user.xyz/update,same domain again
+9,https://github.com/numpy/numpy,safe link that scores high
+10,https://www.my-local-bakery-shop.co.uk,safe small business
+11,login-bank.xyz/a,no scheme
+12,javascript:alert(1),not a web link
+13,,empty cell
+14,http://a..b.com/x,broken site name
+15,"=HYPERLINK(""http://evil.example"",""Click"")",spreadsheet formula
+16,<script>alert(1)</script>,HTML text
