@@ -1,0 +1,8 @@
+# Needed to run everything (Python 3.10 or newer)
+numpy>=1.26
+fastapi>=0.110
+uvicorn>=0.29
+# Needed only for the tests
+pytest>=8.0
+httpx>=0.27
+# Do not add tldextract: the handoff matrices were built without it.
